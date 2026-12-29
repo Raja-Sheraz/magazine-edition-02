@@ -1,7 +1,7 @@
 # Writes index.html. Change words, links and photos HERE, then run:
 #   python3 -I tools/build.py && python3 -I make-snippet.py
 # Pictures with text (hero, navy boxes, buttons) come from tools/art.mjs.
-import pathlib
+import pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
 VER = {'hero': 'v2', 'welcome': 'v2'}  # changed pictures get a new letter (same list in art.mjs)
@@ -138,4 +138,14 @@ html = f'''<!doctype html>
 </html>
 '''
 if VIDEO.endswith('/videos'): html = html.replace('<!-- PHONE (default) -->', '<!-- PHONE (default) --><!-- TODO-VIDEO-LINK -->')
+# beehiiv puts its own CSS on <p> (extra space) and <a> (italic, blue): use <div> and force the link look
+def para(m):
+    st = re.sub(r'margin:(\d+(?:px)?) 0 (\d+(?:px)?);', r'margin:0;padding:\1 0 \2;', m.group(1))
+    st = re.sub(r'margin:(\d+px) 0 0;', r'margin:0;padding:\1 0 0;', st)
+    return f'<div style="{st}">'
+html = re.sub(r'<p style="([^"]*)">', para, html).replace('</p>', '</div>')
+def look(m):
+    st = re.sub(r'(color:#\w+|text-decoration:\w+);', r'\1!important;', m.group(2))
+    return f'{m.group(1)}style="{st}font-style:normal!important;"'
+html = re.sub(r'(<a [^>]*?)style="([^"]*color:#[^"]*)"', look, html)
 (root / 'index.html').write_text(html)
