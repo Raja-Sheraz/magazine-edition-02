@@ -1,0 +1,139 @@
+# Writes index.html. Change words, links and photos HERE, then run:
+#   python3 -I tools/build.py && python3 -I make-snippet.py
+# Pictures with text (hero, navy boxes, buttons) come from tools/art.mjs.
+import pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+V = 'v1'
+U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
+site = lambda p='': f'https://trvler.co{p}?{U}'
+YT = 'https://www.youtube.com/@trvler-co'
+VIDEO = YT + '/videos'  # the 2027 video is not on the channel yet
+NAVY, PINK, GREY = '#003D6F', '#F53685', '#38485D'
+F = "font-family:'Plus Jakarta Sans',Manrope,Arial,Helvetica,sans-serif;"
+pk = lambda t: f'<span style="color:{PINK};">{t}</span>'
+NB = '<span style="white-space:nowrap;">%s</span>'  # keeps a word with a hyphen on one line
+PREVIEW = 'TODO-PREVIEW-TEXT'
+
+STORIES = [  # small line, headline, text, link words, address, photo, photo description
+    ('', f'Hainan goes {pk(NB % "visa-free")} for 81 countries',
+     'Start 2027 on a tropical island, no visa needed. Hainan&rsquo;s visa-free list just grew to 81 countries, with stays of up to 30 days in beach cities like Sanya and Haikou. Here&rsquo;s who qualifies.',
+     'Check if you qualify', site('/blog/hainan-visa-free-countries-2026'), 'story-hainan-v1.jpg', 'Palm trees and white sand on a beach in Hainan'),
+    ('A new year means new travel rules', f'Malaysia&rsquo;s arrival card {pk("gets an upgrade")}',
+     'From 1 January 2027, Malaysia&rsquo;s free Digital Arrival Card adds a health declaration. Submit it in the three days before you land, by app or online. Here&rsquo;s what&rsquo;s changing and how to stay ahead.',
+     'Get ready for Malaysia', site('/blog/malaysia-digital-arrival-card-2027'), 'story-malaysia-v1.jpg', 'Kuala Lumpur skyline at night'),
+    ('Some places are worth every baht', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
+     'Thailand has approved a 450-baht tourist entry fee, about US$13&ndash;15, with insurance included. It isn&rsquo;t in effect yet, and air arrivals come first. Here&rsquo;s who pays, who&rsquo;s exempt and how to plan your 2027 trip.',
+     'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v1.jpg', 'Riverside temple in Bangkok at sunset'),
+    # Figma still shows Thailand's small line, text and photo here. Nothing invented: waiting for Mishail.
+    ('', f'Your {pk("2027 travel")} resolutions', 'TODO-RESOLUTIONS-TEXT', 'Read before you fly', site('/blog') + '#TODO-RESOLUTIONS-LINK', '', ''),
+]
+SOCIAL = [('facebook', 'Facebook', 'https://www.facebook.com/trvler.co'), ('instagram', 'Instagram', 'https://www.instagram.com/trvler.co/'),
+          ('tiktok', 'TikTok', 'https://www.tiktok.com/@trvler.co'), ('youtube', 'YouTube', YT), ('pinterest', 'Pinterest', 'https://ca.pinterest.com/trvlerco/')]
+ALT = {
+    'hero': 'Edition No. 02. The TRVLER.co Magazine. New year. New stamps. New stories. Happy New Year 2027.',
+    'welcome': 'This edition&rsquo;s theme is fresh starts. Happy New Year from all of us. Your 2027 starts here. A fresh calendar, empty passport pages and 365 days to fill. Let&rsquo;s go.',
+    'reels': '60 seconds of wanderlust. New year, same short attention span? Our reels pack a whole trip into a minute: fireworks, quick fixes and views that send you straight to flight prices. Watch our reels',
+    'video': 'Play: Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes',
+    'subscribe': 'Make us your first subscribe of 2027. Cinematic journeys and real travel fixes, every week. Subscribe and see the world from your living room all year long. Subscribe on YouTube',
+    'discover': 'Discover more stories from around the world. 365 days, endless places. Your first trip of 2027 is waiting on TRVLER.co. Explore TRVLER.CO'}
+
+def art(k, name, w, href=None, css=''):
+    i = f'<img src="img/{k}-{name}-{V}.{"jpg" if name in ("hero", "video") else "png"}" width="{w}" alt="{ALT[name]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{css}">'
+    return f'<a href="{href}" target="_blank" style="text-decoration:none;">{i}</a>' if href else i
+gap = lambda n: f'<div style="height:{n}px;line-height:{n}px;font-size:1px;">&nbsp;</div>'
+T0 = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">'
+
+def words(s, big):
+    small, head, text, go, href, _, _ = s
+    a, b, c = (15, 25, 17) if big else (14, 23, 15)
+    o = f'<p style="margin:0 0 6px;{F}font-size:{a if big else 14}px;line-height:20px;font-weight:bold;color:{PINK};text-transform:uppercase;">{small}</p>' if small else ''
+    o += f'<p style="margin:0 0 8px;{F}font-size:{b}px;line-height:{b + 6}px;font-weight:bold;color:{NAVY};text-transform:uppercase;"><a href="{href}" target="_blank" style="color:{NAVY};text-decoration:none;">{head}</a></p>'
+    o += f'<p style="margin:0 0 10px;{F}font-size:{c}px;line-height:{c + 9}px;color:{GREY};">{text}</p>'
+    return o + f'<p style="margin:0;{F}font-size:{a + 1 if big else 14}px;line-height:24px;font-weight:bold;"><a href="{href}" target="_blank" style="color:{PINK};text-decoration:none;text-transform:uppercase;">{go}&nbsp;&rarr;</a></p>'
+def photo(s, w):
+    if not s[5]: return f'<div style="background:#EBF5FD;border-radius:16px;{F}font-size:15px;line-height:24px;color:{NAVY};text-align:center;padding:{round(w * .22)}px 10px;">TODO-RESOLUTIONS-PHOTO</div>'
+    return f'<a href="{s[4]}" target="_blank" style="text-decoration:none;"><img src="img/{s[5]}" width="{w}" alt="{s[6]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;border-radius:16px;"></a>'
+def card_d(s, n):
+    side = lambda x: f'<td width="17" valign="top" style="width:17px;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:17px;height:auto;border:0;"></td>'
+    return f'{T0}<tr>{side("l")}<td width="244" valign="middle" style="width:244px;padding:12px 0 12px 10px;">{photo(s, 234)}</td><td valign="middle" style="padding:12px 10px 12px 22px;text-align:left;">{words(s, False)}</td>{side("r")}</tr></table>'
+card_m = lambda s: f'<div style="padding:0 16px 30px;text-align:left;">{photo(s, 468)}{gap(14)}{words(s, True)}</div>'
+
+def video(k, w, pad, big):
+    t, c = (21, 17) if big else (19, 15)
+    return f'''<div style="padding:0 {pad}px;text-align:left;">
+        <p style="margin:0;padding:0 4px 10px;{F}font-size:{20 if big else 18}px;line-height:26px;font-weight:bold;color:{NAVY};">WATCH ON {pk("YOUTUBE")}</p>
+        <div style="border:1px solid #D3E4FE;border-radius:20px;">
+          {art(k, "video", w, VIDEO, "border-radius:19px 19px 0 0;")}
+          <div style="padding:16px 18px 18px;">
+            <p style="margin:0 0 6px;{F}font-size:{t}px;line-height:{t + 7}px;font-weight:bold;color:{NAVY};"><a href="{VIDEO}" target="_blank" style="color:{NAVY};text-decoration:none;">Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes</a></p>
+            {T0}<tr><td valign="top" style="padding:0;{F}font-size:{c}px;line-height:{c + 8}px;color:{GREY};text-align:left;">Your first trip of 2027 starts here. No boarding pass needed.</td>
+            <td width="96" align="right" valign="bottom" style="width:96px;padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr><td style="padding:0 7px 0 0;{F}font-size:14px;line-height:22px;font-weight:bold;"><a href="{VIDEO}" target="_blank" style="color:{PINK};text-decoration:none;">WATCH</a></td><td style="padding:0;"><a href="{VIDEO}" target="_blank" style="text-decoration:none;"><img src="img/watch-{V}.png" width="18" height="18" alt="" style="display:block;width:18px;height:18px;border:0;"></a></td></tr></table></td></tr></table>
+          </div>
+        </div>
+      </div>'''
+def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co&nbsp;Magazine&nbsp;&rarr;</a></p>'
+
+STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
+phone = '\n'.join([art('m', 'hero', 500, site()), gap(16), art('m', 'welcome', 500), gap(28), *[card_m(s) for s in STORIES],
+    art('m', 'reels', 500, YT + '/shorts'), gap(26), video('m', 476, 12, True), gap(18),
+    art('m', 'subscribe', 500, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 500, site('/blog')), friend(18)])
+desk = '\n'.join([art('d', 'hero', 670, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 670), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
+    art('d', 'reels', 670, YT + '/shorts'), gap(24), video('d', 634, 17, False), gap(18),
+    art('d', 'subscribe', 670, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 670, site('/blog')), friend(17)])
+
+icons = ''.join(f'<td style="padding:0 7px;"><a href="{u}" target="_blank" style="text-decoration:none;"><img src="img/social-{n}.png" width="40" height="40" alt="{a}" style="display:block;width:40px;height:40px;border:0;"></a></td>' for n, a, u in SOCIAL)
+legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;white-space:nowrap;">{t}</a>' for t, p in
+         (('Privacy&nbsp;Policy', '/privacy-policy'), ('Terms&nbsp;of&nbsp;Use', '/terms-and-conditions'), ('Contact&nbsp;Us', '/contact'))]
+A = 'font-family:Arial,Helvetica,sans-serif;'
+HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
+html = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>The TRVLER.co Magazine - Edition No. 02</title>
+<style>
+  img{{-ms-interpolation-mode:bicubic}}
+  /* The phone block is the default. The desktop block shows from 720px. */
+  @media only screen and (min-width:720px){{
+    .dsk{{display:block!important;max-height:none!important;overflow:visible!important}}
+    .mob{{display:none!important;max-height:0!important;overflow:hidden!important}}
+  }}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">{PREVIEW}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#FFFFFF;">
+    <tr><td align="center" style="padding:14px 0 12px;">
+      <a href="{site()}" target="_blank" style="text-decoration:none;"><img src="img/logo.png" width="108" alt="TRVLER.CO" style="display:block;width:108px;height:auto;border:0;"></a>
+    </td></tr>
+    <tr><td align="center" style="padding:0;">
+      <!-- PHONE (default) -->
+      <div class="mob" style="max-width:500px;margin:0 auto;">
+{phone}
+      </div>
+      <!-- DESKTOP + TABLET (720px and up) -->
+      <!--[if !mso]><!--><div class="dsk" style="{HIDE}"><div style="max-width:670px;margin:0 auto;">
+{desk}
+      </div></div><!--<![endif]-->
+    </td></tr>
+    <tr><td align="center" style="padding:24px 0 0;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>{icons}</tr></table>
+    </td></tr>
+    <tr><td align="center" style="padding:30px 15px;">
+      <div style="max-width:620px;margin:0 auto;">
+        <p style="margin:0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">You&rsquo;re getting this because you signed up for The TRVLER.co Magazine. Travel plans change, so always double-check with official sources before you go.</p>
+        <div class="mob">{"".join(f'<p style="margin:8px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{l}</p>' for l in legal)}</div>
+        <div class="dsk" style="{HIDE}"><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{"&nbsp;&nbsp;&bull;&nbsp; ".join(legal)}</p></div>
+      </div>
+    </td></tr>
+  </table>
+</body>
+</html>
+'''
+if VIDEO.endswith('/videos'): html = html.replace('<!-- PHONE (default) -->', '<!-- PHONE (default) --><!-- TODO-VIDEO-LINK -->')
+(root / 'index.html').write_text(html)
