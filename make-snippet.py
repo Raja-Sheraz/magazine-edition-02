@@ -15,10 +15,12 @@ out = (style + "\n" + body + "\n").replace('"img/', '"' + BASE)
 assert "img/" not in out.replace(BASE, ""), "a local img/ path is left"
 assert "issue-02" not in out, "old campaign name found (issue-02 = Christmas edition)"
 assert "/magazine-2/" not in out, "a link to the Christmas repo is left"
+todo = re.findall(r"TODO-[A-Z-]+", out)
+# placeholders never reach an inbox: beehiiv has its own preview text field
+out = re.sub(r'\s*<div style="display:none[^>]*>TODO-PREVIEW-TEXT</div>|<!-- TODO-[A-Z-]+ -->', "", out)
 size = len(out.encode())
 assert size < LIMIT, f"{size} bytes: Gmail will cut this email"
 (here / "beehiiv-snippet.html").write_text(out)
 (here / "beehiiv-header-css.html").write_text(style + "\n")
 print(f"written, {size} bytes, {len(names)} images")
-todo = re.findall(r"TODO-[A-Z-]+", out)
 if todo: print("NOT READY TO SEND, still open:", ", ".join(todo))
