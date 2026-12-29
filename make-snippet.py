@@ -1,0 +1,24 @@
+# Builds the two beehiiv files from index.html. Run: python3 -I make-snippet.py
+#   beehiiv-snippet.html     -> paste in the HTML snippet block
+#   beehiiv-header-css.html  -> paste in Email header > Custom code (beehiiv drops <style> from snippets)
+import re, pathlib
+BASE = "https://raja-sheraz.github.io/magazine-edition-02/img/"
+LIMIT = 102 * 1024  # Gmail cuts longer emails
+here = pathlib.Path(__file__).resolve().parent
+s = (here / "index.html").read_text()
+style = re.search(r"<style>.*?</style>", s, re.S).group(0)
+body = re.search(r"<body[^>]*>(.*)</body>", s, re.S).group(1).strip("\n")
+names = set(re.findall(r"img/([\w.-]+)", body))
+missing = sorted(n for n in names if not (here / "img" / n).exists())
+assert not missing, f"images missing in img/: {missing}"
+out = (style + "\n" + body + "\n").replace('"img/', '"' + BASE)
+assert "img/" not in out.replace(BASE, ""), "a local img/ path is left"
+assert "issue-02" not in out, "old campaign name found (issue-02 = Christmas edition)"
+assert "/magazine-2/" not in out, "a link to the Christmas repo is left"
+size = len(out.encode())
+assert size < LIMIT, f"{size} bytes: Gmail will cut this email"
+(here / "beehiiv-snippet.html").write_text(out)
+(here / "beehiiv-header-css.html").write_text(style + "\n")
+print(f"written, {size} bytes, {len(names)} images")
+todo = re.findall(r"TODO-[A-Z-]+", out)
+if todo: print("NOT READY TO SEND, still open:", ", ".join(todo))
