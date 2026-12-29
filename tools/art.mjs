@@ -5,6 +5,7 @@ import { createRequire } from 'module'; import path from 'path'; import fs from 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const puppeteer = createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core')
 const X = pathToFileURL(root + '/exports/').href, P = X + 'parts/', R = X + 'raw/'
+const VER = { hero: 'v2', welcome: 'v2' } // same list in build.py
 const V = 'v1' // new letters for a changed picture: never reuse a file name after the send
 const img = (src, w, css) => `<img src="${src}" style="position:absolute;width:${w}px;${css}">`
 const pill = (t, bg, c, fs) => `<div style="display:inline-block;background:${bg};color:${c};font:800 ${fs}px/1 Manrope;letter-spacing:.3px;white-space:nowrap;padding:${fs * .5}px ${fs * .95}px;border-radius:99px">${t}</div>`
@@ -26,20 +27,20 @@ const link = (t, fs) => `<div style="display:inline-block;font:700 ${fs}px/1.25 
 const sky = `background:#000 url(${R}raw1.jpeg) center/cover`, shade = '<div style="position:absolute;inset:0;background:rgba(0,0,0,.66)"></div>'
 const garland = (w, css) => img(P + 'garland.svg', w, css)
 const T = { // words exactly as in Figma
-  sub: 'New year. New stamps. New stories.', theme: `THIS EDITION'S THEME IS ${pk('FRESH STARTS')}`,
+  sub: 'New year. New stamps. New stories.',
   hi: "A fresh calendar, empty passport pages and 365 days to fill. Let's go.",
   reels: 'New year, same short attention span? Our reels pack a whole trip into a minute: fireworks, quick fixes and views that send you straight to flight prices.',
   yt: 'Cinematic journeys and real travel fixes, every week. Subscribe and see the world from your living room all year long.',
   disc: `365 days, endless places. Your first trip of 2027 is waiting on ${hot('TRVLER.co.')}` }
 const B = {
   'd-hero': [670, `<div style="position:relative;height:352px;${sky};overflow:hidden;text-align:center">${shade}${garland(646, 'left:12px;top:14px')}
-    ${img(P + 'badge.svg', 124, 'left:34px;top:72px')}${img(P + 'stamp.svg', 246, 'right:0;top:54px')}
+    ${img(P + 'badge.svg', 124, 'left:34px;top:72px')}${img(P + 'stamp.svg', 246, 'right:0;top:54px')}${star(26, '#ffb81a', 'left:62px;top:306px')}
     <div style="position:absolute;left:0;right:0;top:206px">${pill('EDITION NO. 02', '#f53685', '#fff', 14)}${h(`THE ${pk('TRVLER')}.CO MAGAZINE`, 55, 62, '#fff', 'margin-top:8px')}<div style="font:600 18px/26px Manrope;color:#eaf1ff">${T.sub}</div></div></div>`, 'jpg'],
   'm-hero': [390, `<div style="position:relative;height:492px;${sky};background-position:18% 50%;overflow:hidden;text-align:center">${shade}<div style="position:absolute;left:0;top:14px;width:390px;height:66px;overflow:hidden">${garland(780, 'left:5px;top:0')}</div>
-    ${img(P + 'badge.svg', 118, 'left:20px;top:92px')}${img(P + 'stamp.svg', 230, 'right:-6px;top:78px')}
+    ${img(P + 'badge.svg', 118, 'left:20px;top:92px')}${img(P + 'stamp.svg', 230, 'right:-6px;top:78px')}${star(26, '#ffb81a', 'left:34px;top:232px')}
     <div style="position:absolute;left:0;right:0;top:272px">${pill('EDITION NO. 02', '#f53685', '#fff', 16)}${h(`THE ${pk('TRVLER')}.CO<br>MAGAZINE`, 58, 60, '#fff', 'margin-top:12px')}<div style="font:600 19px/28px Manrope;color:#eaf1ff;margin-top:4px">${T.sub}</div></div></div>`, 'jpg'],
-  'd-welcome': [670, box(17, 22, '#002b4e', '40px 20px 38px', 40, works(.62, 'left:14px;top:26px', 'right:4px;top:18px') + star(18, '#ffb81a', 'right:38px;top:52%') + `<div style="position:relative">${pill(T.theme, '#aad9ff', '#003d6f', 14)}${h(`HAPPY NEW YEAR FROM ALL OF US${pk('.<br>YOUR 2027 STARTS HERE.')}`, 41, 52, '#fff', 'margin:16px 0 10px')}<div style="font:600 17px/26px Manrope;color:#fff">${T.hi}</div></div>`)],
-  'm-welcome': [390, box(12, 24, '#002b4e', '34px 14px 32px', 40, works(.56, 'left:-40px;bottom:6px', 'right:-30px;top:4px') + star(20, '#ffb81a', 'right:22px;top:206px') + `<div style="position:relative">${pill(T.theme, '#aad9ff', '#003d6f', 14)}${h(`HAPPY NEW YEAR<br>FROM ALL OF US${pk('.<br>YOUR 2027<br>STARTS HERE.')}`, 45, 51, '#fff', 'margin:18px 0 12px')}<div style="font:600 18px/27px Manrope;color:#fff">${T.hi}</div></div>`)],
+  'd-welcome': [670, box(17, 22, '#002b4e', '46px 20px 44px', 40, works(.62, 'left:14px;top:26px', 'right:4px;top:18px') + star(18, '#ffb81a', 'right:38px;top:52%') + `<div style="position:relative">${h(`HAPPY NEW YEAR FROM ALL OF US${pk('.<br>YOUR 2027 STARTS HERE.')}`, 41, 52, '#fff', 'margin:0 0 10px')}<div style="font:600 17px/26px Manrope;color:#fff">${T.hi}</div></div>`)],
+  'm-welcome': [390, box(12, 24, '#002b4e', '36px 14px 34px', 40, works(.56, 'left:-40px;bottom:6px', 'right:-30px;top:4px') + star(20, '#ffb81a', 'right:22px;top:158px') + `<div style="position:relative">${h(`HAPPY NEW YEAR<br>FROM ALL OF US${pk('.<br>YOUR 2027<br>STARTS HERE.')}`, 45, 51, '#fff', 'margin:0 0 12px')}<div style="font:600 18px/27px Manrope;color:#fff">${T.hi}</div></div>`)],
   'd-reels': [670, box(17, 20, '#002b4e', '36px 48px 40px', 1330, works(.62, 'left:14px;top:40px', 'right:4px;top:30px') + `<div style="position:relative">${h('60 SECONDS OF WANDERLUST', 44, 56, '#ff2e93', 'margin-bottom:12px')}<div style="font:400 18px/27px Poppins;color:#fff;margin-bottom:16px">${T.reels}</div>${link('WATCH OUR REELS', 20)}</div>${stripes(40, 'left:432px;bottom:0')}${img(P + 'white-plane.svg', 48, 'left:476px;bottom:2px')}`)],
   'm-reels': [390, box(12, 24, '#002b4e', '32px 18px 72px', 1330, works(.56, 'left:-46px;top:60px', 'right:-30px;top:10px') + `<div style="position:relative">${h('60 SECONDS<br>OF WANDERLUST', 47, 52, '#ff2e93', 'margin-bottom:14px')}<div style="font:400 18px/28px Poppins;color:#fff;margin-bottom:18px">${T.reels}</div>${link('WATCH OUR REELS', 22)}</div>${stripes(42, 'right:74px;bottom:0')}${img(P + 'white-plane.svg', 50, 'right:20px;bottom:2px')}`)],
   'd-video': [636, `<div style="position:relative;height:224px;background:url(${R}raw7.jpeg) center 58%/cover"><div style="position:absolute;inset:0;background:rgba(0,28,56,.25)"></div><div style="position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#f53685"><div style="position:absolute;left:20px;top:16px;border:10px solid transparent;border-left:16px solid #fff;border-right:0"></div></div></div>`, 'jpg'],
@@ -62,6 +63,6 @@ const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.
 const pg = await b.newPage(); await pg.setViewport({ width: 700, height: 900, deviceScaleFactor: 3 })
 await pg.goto(X + 'art.html', { waitUntil: 'networkidle0' }); await pg.evaluate(() => document.fonts.ready)
 const over = await pg.evaluate(() => [...document.querySelectorAll('body>div')].filter(d => d.scrollWidth > d.clientWidth + 1).map(d => d.id)); if (over.length) console.log('TOO WIDE', over)
-for (const n of names) { const e = await pg.$('#' + n), jpg = B[n][2] === 'jpg', file = `${root}/img/${n}-${V}.${jpg ? 'jpg' : 'png'}`
+for (const n of names) { const e = await pg.$('#' + n), jpg = B[n][2] === 'jpg', file = `${root}/img/${n}-${VER[n.slice(2)] || V}.${jpg ? 'jpg' : 'png'}`
   await e.screenshot({ path: file, type: jpg ? 'jpeg' : 'png', ...(jpg ? { quality: 84 } : { omitBackground: true }) }); console.log(path.basename(file), Math.round(fs.statSync(file).size / 1024) + 'KB') }
 await b.close()

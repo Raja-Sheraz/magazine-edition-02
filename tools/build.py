@@ -4,6 +4,7 @@
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
+VER = {'hero': 'v2', 'welcome': 'v2'}  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
 YT = 'https://www.youtube.com/@trvler-co'
@@ -15,30 +16,32 @@ NB = '<span style="white-space:nowrap;">%s</span>'  # keeps a word with a hyphen
 PREVIEW = 'TODO-PREVIEW-TEXT'
 
 STORIES = [  # small line, headline, text, link words, address, photo, photo description
-    ('', f'Hainan goes {pk(NB % "visa-free")} for 81 countries',
-     'Start 2027 on a tropical island, no visa needed. Hainan&rsquo;s visa-free list just grew to 81 countries, with stays of up to 30 days in beach cities like Sanya and Haikou. Here&rsquo;s who qualifies.',
-     'Check if you qualify', site('/blog/hainan-visa-free-countries-2026'), 'story-hainan-v1.jpg', 'Palm trees and white sand on a beach in Hainan'),
-    ('A new year means new travel rules', f'Malaysia&rsquo;s arrival card {pk("gets an upgrade")}',
-     'From 1 January 2027, Malaysia&rsquo;s free Digital Arrival Card adds a health declaration. Submit it in the three days before you land, by app or online. Here&rsquo;s what&rsquo;s changing and how to stay ahead.',
-     'Get ready for Malaysia', site('/blog/malaysia-digital-arrival-card-2027'), 'story-malaysia-v1.jpg', 'Kuala Lumpur skyline at night'),
+    ('This edition&rsquo;s theme is fresh starts', f'10 places that ring in the {pk("new year in style")}',
+     'Fireworks off Sydney Harbour Bridge, 12 grapes at midnight in Madrid, the Burj Khalifa ablaze in Dubai and a beach party in white in Rio. Here are 10 cities that welcome 2027 in spectacular style.',
+     'Find your countdown', site('/blog/best-places-to-celebrate-new-years-eve'), 'story-newyear-v1.jpg', 'Fireworks over Sydney Harbour Bridge'),
+    ('New year, new itinerary', f'7 trips to {pk("take first in&nbsp;2027")}',
+     f'Quebec&rsquo;s Winter Carnival, jacaranda season in Mexico City, a {NB % "cross-Canada"} train and a total solar eclipse in Spain. Here are 7 trips to book first, plus how to actually keep your travel resolutions.',
+     'Make your 2027 list', site('/blog/new-years-resolutions-for-travelers'), 'story-trips-v1.jpg', 'Snowy old stone houses in Quebec City'),
     ('Some places are worth every baht', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
      'Thailand has approved a 450-baht tourist entry fee, about US$13&ndash;15, with insurance included. It isn&rsquo;t in effect yet, and air arrivals come first. Here&rsquo;s who pays, who&rsquo;s exempt and how to plan your 2027 trip.',
-     'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v1.jpg', 'Riverside temple in Bangkok at sunset'),
-    # Figma still shows Thailand's small line, text and photo here. Nothing invented: waiting for Mishail.
-    ('', f'Your {pk("2027 travel")} resolutions', 'TODO-RESOLUTIONS-TEXT', 'Read before you fly', site('/blog') + '#TODO-RESOLUTIONS-LINK', '', ''),
+     'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v2.jpg', 'Riverside temple in Bangkok at sunset'),
+    # Same blog as "7 trips": it holds the resolutions part. Figma repeats Thailand's photo here, so this is that blog's own cover photo.
+    ('Resolutions worth keeping', f'Your {pk("2027 travel")} resolutions',
+     'Forget the gym. This year, say yes to the window seat, order the dish you can&rsquo;t pronounce and finally book the trip you keep screenshotting. We&rsquo;ll handle the inspiration.',
+     'Read before you fly', site('/blog/new-years-resolutions-for-travelers'), 'story-resolutions-v1.jpg', 'Traveller with a backpack looking over a lake at sunrise'),
 ]
 SOCIAL = [('facebook', 'Facebook', 'https://www.facebook.com/trvler.co'), ('instagram', 'Instagram', 'https://www.instagram.com/trvler.co/'),
           ('tiktok', 'TikTok', 'https://www.tiktok.com/@trvler.co'), ('youtube', 'YouTube', YT), ('pinterest', 'Pinterest', 'https://ca.pinterest.com/trvlerco/')]
 ALT = {
     'hero': 'Edition No. 02. The TRVLER.co Magazine. New year. New stamps. New stories. Happy New Year 2027.',
-    'welcome': 'This edition&rsquo;s theme is fresh starts. Happy New Year from all of us. Your 2027 starts here. A fresh calendar, empty passport pages and 365 days to fill. Let&rsquo;s go.',
+    'welcome': 'Happy New Year from all of us. Your 2027 starts here. A fresh calendar, empty passport pages and 365 days to fill. Let&rsquo;s go.',
     'reels': '60 seconds of wanderlust. New year, same short attention span? Our reels pack a whole trip into a minute: fireworks, quick fixes and views that send you straight to flight prices. Watch our reels',
     'video': 'Play: Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes',
     'subscribe': 'Make us your first subscribe of 2027. Cinematic journeys and real travel fixes, every week. Subscribe and see the world from your living room all year long. Subscribe on YouTube',
     'discover': 'Discover more stories from around the world. 365 days, endless places. Your first trip of 2027 is waiting on TRVLER.co. Explore TRVLER.CO'}
 
 def art(k, name, w, href=None, css=''):
-    i = f'<img src="img/{k}-{name}-{V}.{"jpg" if name in ("hero", "video") else "png"}" width="{w}" alt="{ALT[name]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{css}">'
+    i = f'<img src="img/{k}-{name}-{VER.get(name, V)}.{"jpg" if name in ("hero", "video") else "png"}" width="{w}" alt="{ALT[name]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{css}">'
     return f'<a href="{href}" target="_blank" style="text-decoration:none;">{i}</a>' if href else i
 gap = lambda n: f'<div style="height:{n}px;line-height:{n}px;font-size:1px;">&nbsp;</div>'
 T0 = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">'
@@ -51,7 +54,6 @@ def words(s, big):
     o += f'<p style="margin:0 0 10px;{F}font-size:{c}px;line-height:{c + 9}px;color:{GREY};">{text}</p>'
     return o + f'<p style="margin:0;{F}font-size:{a + 1 if big else 14}px;line-height:24px;font-weight:bold;"><a href="{href}" target="_blank" style="color:{PINK};text-decoration:none;text-transform:uppercase;">{go}&nbsp;&rarr;</a></p>'
 def photo(s, w):
-    if not s[5]: return f'<div style="background:#EBF5FD;border-radius:16px;{F}font-size:15px;line-height:24px;color:{NAVY};text-align:center;padding:{round(w * .22)}px 10px;">TODO-RESOLUTIONS-PHOTO</div>'
     return f'<a href="{s[4]}" target="_blank" style="text-decoration:none;"><img src="img/{s[5]}" width="{w}" alt="{s[6]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;border-radius:16px;"></a>'
 def card_d(s, n):
     side = lambda x: f'<td width="17" valign="top" style="width:17px;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:17px;height:auto;border:0;"></td>'
