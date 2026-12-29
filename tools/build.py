@@ -1,10 +1,10 @@
 # Writes index.html. Change words, links and photos HERE, then run:
-#   python3 -I tools/build.py && python3 -I make-snippet.py
+#   python3 -I tools/build.py && node tools/art.mjs && python3 -I make-snippet.py   (art.mjs only when words or photos change)
 # Pictures with text (hero, navy boxes, buttons) come from tools/art.mjs.
-import pathlib, re
+import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
-VER = {'hero': 'v2', 'welcome': 'v2'}  # changed pictures get a new letter (same list in art.mjs)
+VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v3', 'm-reels': 'v2', 'm-subscribe': 'v2', 'm-discover': 'v2'}  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
 YT = 'https://www.youtube.com/@trvler-co'
@@ -16,17 +16,17 @@ NB = '<span style="white-space:nowrap;">%s</span>'  # keeps a word with a hyphen
 PREVIEW = 'TODO-PREVIEW-TEXT'
 
 STORIES = [  # small line, headline, text, link words, address, photo, photo description
-    ('This edition&rsquo;s theme is fresh starts', f'10 places that ring in the {pk("new year in style")}',
+    (f'This edition&rsquo;s theme is {pk("fresh starts")}', f'10 places that ring in the {pk("new year in style")}',
      'Fireworks off Sydney Harbour Bridge, 12 grapes at midnight in Madrid, the Burj Khalifa ablaze in Dubai and a beach party in white in Rio. Here are 10 cities that welcome 2027 in spectacular style.',
      'Find your countdown', site('/blog/best-places-to-celebrate-new-years-eve'), 'story-newyear-v1.jpg', 'Fireworks over Sydney Harbour Bridge'),
-    ('New year, new itinerary', f'7 trips to {pk("take first in&nbsp;2027")}',
+    (f'New year, {pk("new itinerary")}', f'7 trips to {pk("take first in&nbsp;2027")}',
      f'Quebec&rsquo;s Winter Carnival, jacaranda season in Mexico City, a {NB % "cross-Canada"} train and a total solar eclipse in Spain. Here are 7 trips to book first, plus how to actually keep your travel resolutions.',
      'Make your 2027 list', site('/blog/new-years-resolutions-for-travelers'), 'story-trips-v1.jpg', 'Snowy old stone houses in Quebec City'),
-    ('Some places are worth every baht', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
+    (f'Some places are {pk("worth every baht")}', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
      'Thailand has approved a 450-baht tourist entry fee, about US$13&ndash;15, with insurance included. It isn&rsquo;t in effect yet, and air arrivals come first. Here&rsquo;s who pays, who&rsquo;s exempt and how to plan your 2027 trip.',
      'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v2.jpg', 'Riverside temple in Bangkok at sunset'),
     # Same blog as "7 trips": it holds the resolutions part. Figma repeats Thailand's photo here, so this is that blog's own cover photo.
-    ('Resolutions worth keeping', f'Your {pk("2027 travel")} resolutions',
+    (f'Resolutions {pk("worth keeping")}', f'Your {pk("2027 travel")} resolutions',
      'Forget the gym. This year, say yes to the window seat, order the dish you can&rsquo;t pronounce and finally book the trip you keep screenshotting. We&rsquo;ll handle the inspiration.',
      'Read before you fly', site('/blog/new-years-resolutions-for-travelers'), 'story-resolutions-v1.jpg', 'Traveller with a backpack looking over a lake at sunrise'),
 ]
@@ -41,29 +41,29 @@ ALT = {
     'discover': 'Discover more stories from around the world. 365 days, endless places. Your first trip of 2027 is waiting on TRVLER.co. Explore TRVLER.CO'}
 
 def art(k, name, w, href=None, css=''):
-    i = f'<img src="img/{k}-{name}-{VER.get(name, V)}.{"jpg" if name in ("hero", "video") else "png"}" width="{w}" alt="{ALT[name]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{css}">'
+    i = f'<img src="img/{k}-{name}-{VER.get(k + '-' + name, VER.get(name, V))}.{"jpg" if name in ("hero", "video") else "png"}" width="{w}" alt="{ALT[name]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{css}">'
     return f'<a href="{href}" target="_blank" style="text-decoration:none;">{i}</a>' if href else i
 gap = lambda n: f'<div style="height:{n}px;line-height:{n}px;font-size:1px;">&nbsp;</div>'
 T0 = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">'
 
-def words(s, big):
-    small, head, text, go, href, _, _ = s
-    a, b, c = (15, 25, 17) if big else (14, 23, 15)
-    o = f'<p style="margin:0 0 6px;{F}font-size:{a if big else 14}px;line-height:20px;font-weight:bold;color:{PINK};text-transform:uppercase;">{small}</p>' if small else ''
-    o += f'<p style="margin:0 0 8px;{F}font-size:{b}px;line-height:{b + 6}px;font-weight:bold;color:{NAVY};text-transform:uppercase;"><a href="{href}" target="_blank" style="color:{NAVY};text-decoration:none;">{head}</a></p>'
-    o += f'<p style="margin:0 0 10px;{F}font-size:{c}px;line-height:{c + 9}px;color:{GREY};">{text}</p>'
-    return o + f'<p style="margin:0;{F}font-size:{a + 1 if big else 14}px;line-height:24px;font-weight:bold;"><a href="{href}" target="_blank" style="color:{PINK};text-decoration:none;text-transform:uppercase;">{go}&nbsp;&rarr;</a></p>'
-def photo(s, w):
-    return f'<a href="{s[4]}" target="_blank" style="text-decoration:none;"><img src="img/{s[5]}" width="{w}" alt="{s[6]}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;border-radius:16px;"></a>'
+# Stories: the words are drawn by art.mjs in the magazine fonts (Gmail cannot load them), the alt text says all of it.
+(root / 'exports').mkdir(exist_ok=True)
+(root / 'exports/stories.json').write_text(json.dumps([dict(zip(('small', 'head', 'text', 'go', 'href', 'photo'), s)) for s in STORIES]))
+plain = lambda t: re.sub(r'<[^>]+>', '', t)
+def pic(name, w, alt, href, css=''):
+    return f'<a href="{href}" target="_blank" style="text-decoration:none;"><img src="img/{name}" width="{w}" alt="{alt}" style="display:block;width:100%;max-width:{w}px;height:auto;border:0;margin:0 auto;{ALT_CSS}{css}"></a>'
+ALT_CSS = f'{F}font-size:15px;line-height:22px;color:{NAVY};'  # look of the alt text while pictures are off
+say = lambda s: plain(f'{s[1]}. {s[2]} {s[3]}')
 def card_d(s, n):
     side = lambda x: f'<td width="17" valign="top" style="width:17px;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:17px;height:auto;border:0;"></td>'
-    return f'{T0}<tr>{side("l")}<td width="244" valign="middle" style="width:244px;padding:12px 0 12px 10px;">{photo(s, 234)}</td><td valign="middle" style="padding:12px 10px 12px 22px;text-align:left;">{words(s, False)}</td>{side("r")}</tr></table>'
-card_m = lambda s: f'<div style="padding:0 16px 30px;text-align:left;">{photo(s, 468)}{gap(14)}{words(s, True)}</div>'
+    return f'{T0}<tr>{side("l")}<td width="262" valign="middle" style="width:262px;padding:12px 0 12px 6px;">{pic(s[5], 256, s[6], s[4], "border-radius:18px;")}</td><td valign="middle" style="padding:12px 0 12px 18px;">{pic(f"d-story{n + 1}-{V}.png", 350, plain(s[0]) + ". " + say(s), s[4])}</td>{side("r")}</tr></table>'
+def card_m(s, n):
+    return f'{pic(f"m-head{n + 1}-{V}.png", 500, plain(s[0]), s[4])}<div style="padding:0 12px 26px;">{pic(f"m-story{n + 1}-{V}.jpg", 476, say(s), s[4], "border-radius:24px;")}</div>'
 
 def video(k, w, pad, big):
     t, c = (21, 17) if big else (19, 15)
     return f'''<div style="padding:0 {pad}px;text-align:left;">
-        <p style="margin:0;padding:0 4px 10px;{F}font-size:{20 if big else 18}px;line-height:26px;font-weight:bold;color:{NAVY};">WATCH ON {pk("YOUTUBE")}</p>
+        {pic(f"{k}-ythead-{V}.png", w, "Watch on YouTube", VIDEO)}
         <div style="border:1px solid #D3E4FE;border-radius:20px;">
           {art(k, "video", w, VIDEO, "border-radius:19px 19px 0 0;")}
           <div style="padding:16px 18px 18px;">
@@ -76,8 +76,8 @@ def video(k, w, pad, big):
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co&nbsp;Magazine&nbsp;&rarr;</a></p>'
 
 STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
-phone = '\n'.join([art('m', 'hero', 500, site()), gap(16), art('m', 'welcome', 500), gap(28), *[card_m(s) for s in STORIES],
-    art('m', 'reels', 500, YT + '/shorts'), gap(26), video('m', 476, 12, True), gap(18),
+phone = '\n'.join(['<div style="padding:0 12px;">' + art('m', 'hero', 476, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 500), gap(22), *[card_m(s, i) for i, s in enumerate(STORIES)],
+    art('m', 'reels', 500, YT + '/shorts'), gap(22), video('m', 476, 12, True), gap(18),
     art('m', 'subscribe', 500, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 500, site('/blog')), friend(18)])
 desk = '\n'.join([art('d', 'hero', 670, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 670), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
     art('d', 'reels', 670, YT + '/shorts'), gap(24), video('d', 634, 17, False), gap(18),
