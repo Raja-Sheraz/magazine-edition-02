@@ -26,8 +26,8 @@ out = re.sub(r'\s*<div style="display:none[^>]*>TODO-PREVIEW-TEXT</div>|<!-- TOD
 size = len(out.encode())
 assert size < LIMIT, f"{size} bytes: Gmail will cut this email"
 (here / "beehiiv-snippet.html").write_text(out)
-# .aa and .w100pc are beehiiv's own boxes: fixed at the post width (560). 900 = the full design, fills a laptop Gmail; narrower views shrink it
-css = " ".join(re.sub(r"img\{[^}]*\}", "", re.sub(r"</?style>|/\*.*?\*/", "", style, flags=re.S)).split()) + " .aa,.w100pc{width:100%!important;max-width:900px!important} .fit{max-width:100%!important} .aa .bodyWrapper{padding:0!important} .w,.w p,.w a,.w td{word-break:break-word!important;overflow-wrap:anywhere!important} @media only screen and (max-width:480px){ .w{padding-left:12px!important;padding-right:12px!important} }"
+# .aa and .w100pc are beehiiv's own boxes: fixed at the post width (560). 670 = the width the user chose (900 was tried in test 9 and looked too big)
+css = " ".join(re.sub(r"img\{[^}]*\}", "", re.sub(r"</?style>|/\*.*?\*/", "", style, flags=re.S)).split()) + " .aa,.w100pc{width:100%!important;max-width:670px!important} .fit{max-width:100%!important} .aa .bodyWrapper{padding:0!important} .w,.w p,.w a,.w td{word-break:break-word!important;overflow-wrap:anywhere!important} @media only screen and (max-width:480px){ .w{padding-left:12px!important;padding-right:12px!important} }"
 (here / "beehiiv-header-css.html").write_text(css + "\n")
 print(f"written, {size} bytes, {len(names)} images")
 if todo: print("NOT READY TO SEND, still open:", ", ".join(todo))
