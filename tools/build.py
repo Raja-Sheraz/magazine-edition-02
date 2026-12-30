@@ -4,7 +4,8 @@
 import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
-VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v3', 'm-reels': 'v2', 'm-subscribe': 'v2', 'm-discover': 'v2'}  # changed pictures get a new letter (same list in art.mjs)
+VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2'}
+MS = 'v2'  # phone story cards  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
 YT = 'https://www.youtube.com/@trvler-co'
@@ -55,10 +56,12 @@ def pic(name, w, alt, href, css=''):
 ALT_CSS = f'{F}font-size:15px;line-height:22px;color:{NAVY};'  # look of the alt text while pictures are off
 say = lambda s: plain(f'{s[1]}. {s[2]} {s[3]}')
 def card_d(s, n):
-    side = lambda x: f'<td width="17" valign="top" style="width:17px;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:17px;height:auto;border:0;"></td>'
-    return f'{T0}<tr>{side("l")}<td width="262" valign="middle" style="width:262px;padding:12px 0 12px 6px;">{pic(s[5], 256, s[6], s[4], "border-radius:18px;")}</td><td valign="middle" style="padding:12px 0 12px 18px;">{pic(f"d-story{n + 1}-{V}.png", 350, plain(s[0]) + ". " + say(s), s[4])}</td>{side("r")}</tr></table>'
+    # Two columns that stack by themselves when the MESSAGE is narrower than 560px (Gmail split view), no media query needed
+    side = lambda x: f'<td width="2%" valign="top" style="width:2%;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:100%;max-width:17px;height:auto;border:0;"></td>'
+    col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((560px - 100%) * 560);padding:{pad};">{inner}</div>'
+    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(41, "6px 0", pic(s[5], 540, s[6], s[4], "border-radius:18px;"))}{col(58, "6px 0 6px 3%", pic(f"d-story{n + 1}-{V}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
-    return f'{pic(f"m-head{n + 1}-{V}.png", 500, plain(s[0]), s[4])}<div style="padding:0 12px 26px;">{pic(f"m-story{n + 1}-{V}.jpg", 476, say(s), s[4], "border-radius:24px;")}</div>'
+    return f'{pic(f"m-head{n + 1}-{V}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
 def video(k, w, pad, big):
     t, c = (21, 17) if big else (19, 15)
@@ -76,12 +79,12 @@ def video(k, w, pad, big):
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co&nbsp;Magazine&nbsp;&rarr;</a></p>'
 
 STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
-phone = '\n'.join(['<div style="padding:0 12px;">' + art('m', 'hero', 476, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 500), gap(22), *[card_m(s, i) for i, s in enumerate(STORIES)],
-    art('m', 'reels', 500, YT + '/shorts'), gap(22), video('m', 476, 12, True), gap(18),
-    art('m', 'subscribe', 500, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 500, site('/blog')), friend(18)])
-desk = '\n'.join([art('d', 'hero', 670, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 670), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
-    art('d', 'reels', 670, YT + '/shorts'), gap(24), video('d', 634, 17, False), gap(18),
-    art('d', 'subscribe', 670, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 670, site('/blog')), friend(17)])
+phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
+    art('m', 'reels', 540, YT + '/shorts'), gap(16), video('m', 524, 8, True), gap(18),
+    art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), friend(18)])
+desk = '\n'.join([art('d', 'hero', 900, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 900), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
+    art('d', 'reels', 900, YT + '/shorts'), gap(24), video('d', 866, 17, False), gap(18),
+    art('d', 'subscribe', 900, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 900, site('/blog')), friend(17)])
 
 icons = ''.join(f'<td style="padding:0 7px;"><a href="{u}" target="_blank" style="text-decoration:none;"><img src="img/social-{n}.png" width="40" height="40" alt="{a}" style="display:block;width:40px;height:40px;border:0;"></a></td>' for n, a, u in SOCIAL)
 legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;white-space:nowrap;">{t}</a>' for t, p in
@@ -100,8 +103,8 @@ html = f'''<!doctype html>
 <title>The TRVLER.co Magazine - Edition No. 02</title>
 <style>
   img{{-ms-interpolation-mode:bicubic}}
-  /* The phone block is the default. The desktop block shows from 720px. */
-  @media only screen and (min-width:720px){{
+  /* The phone block is the default. The desktop block shows from 600px. */
+  @media only screen and (min-width:600px){{
     .dsk{{display:block!important;max-height:none!important;overflow:visible!important}}
     .mob{{display:none!important;max-height:0!important;overflow:hidden!important}}
   }}
@@ -115,11 +118,11 @@ html = f'''<!doctype html>
     </td></tr>
     <tr><td align="center" style="padding:0;">
       <!-- PHONE (default) -->
-      <div class="mob" style="max-width:500px;margin:0 auto;">
+      <div class="mob" style="max-width:540px;margin:0 auto;">
 {phone}
       </div>
-      <!-- DESKTOP + TABLET (720px and up) -->
-      <!--[if !mso]><!--><div class="dsk" style="{HIDE}"><div style="max-width:670px;margin:0 auto;">
+      <!-- DESKTOP + TABLET (600px and up) -->
+      <!--[if !mso]><!--><div class="dsk" style="{HIDE}"><div style="max-width:900px;margin:0 auto;">
 {desk}
       </div></div><!--<![endif]-->
     </td></tr>

@@ -10,6 +10,6 @@ const one = async (w, mode) => { const g = await b.newPage(); await g.setViewpor
     return { over: document.documentElement.scrollWidth - innerWidth, broken: [...document.images].filter(i => !i.naturalWidth).length, h: document.documentElement.scrollHeight,
       small: [...document.querySelectorAll('p')].filter(vis).filter(e => parseFloat(getComputedStyle(e).fontSize) < 14).length, img: [...document.images].filter(vis).filter(i => i.getBoundingClientRect().right > innerWidth + 1).length } })
   await g.screenshot({ path: `${root}/exports/shots/${mode}-${w}.png`, fullPage: true }); await g.close(); return `${mode} ${w}: ${JSON.stringify(r)}` }
-const jobs = [[320, 'light'], [360, 'light'], [375, 'light'], [414, 'light'], [600, 'light'], [719, 'light'], [720, 'light'], [744, 'light'], [768, 'light'], [820, 'light'], [844, 'light'], [1024, 'light'], [1280, 'light'], [1920, 'light'], [375, 'nocss'], [1280, 'nocss'], [375, 'dark'], [1280, 'dark']]
+const jobs = [[320, 'light'], [360, 'light'], [375, 'light'], [414, 'light'], [540, 'light'], [599, 'light'], [600, 'light'], [673, 'light'], [744, 'light'], [768, 'light'], [820, 'light'], [844, 'light'], [1024, 'light'], [1280, 'light'], [1920, 'light'], [375, 'nocss'], [1280, 'nocss'], [375, 'dark'], [1280, 'dark']]
 for (let i = 0; i < jobs.length; i += 4) console.log((await Promise.all(jobs.slice(i, i + 4).map(j => one(...j)))).join('\n'))
 await b.close()
