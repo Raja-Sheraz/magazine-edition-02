@@ -4,14 +4,15 @@
 import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
-VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2'}
+VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v3', 'd-video': 'v2'}
+DP = {1: 'v4', 2: 'v4'}  # desktop photos of stories 2 and 3
 DS, DY = 'v6', 'v2'  # desktop stories, desktop YouTube heading
 MV = {1: 'v3', 4: 'v3'}  # phone: stories changed 31 Dec
-MS = 'v2'  # phone story cards  # changed pictures get a new letter (same list in art.mjs)
+MS = 'v3'  # phone story cards  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
 YT = 'https://www.youtube.com/@trvler-co'
-VIDEO = YT + '/videos'  # the 2027 video is not on the channel yet
+VIDEO = 'https://www.youtube.com/watch?v=czGmeOxLlmI'
 NAVY, PINK, GREY = '#003D6F', '#F53685', '#38485D'
 F = "font-family:'Plus Jakarta Sans',Manrope,Arial,Helvetica,sans-serif;"
 pk = lambda t: f'<span style="color:{PINK};">{t}</span>'
@@ -24,11 +25,11 @@ STORIES = [  # small line, headline, text, link words, address, photo, photo des
      'Discover the hidden gems', site('/blog/underrated-european-destinations'), 'story-europe-v1.jpg', 'Green crater lakes and a small village in the Azores'),
     (f'New year, {pk("new itinerary")}', f'7 trips to {pk("take first in&nbsp;2027")}',
      f'Quebec&rsquo;s Winter Carnival, jacaranda season in Mexico City, a {NB % "cross-Canada"} train and a total solar eclipse in Spain. Here are 7 trips to book first, plus how to actually keep your travel resolutions.',
-     'Make your 2027 list', site('/blog/new-years-resolutions-for-travelers'), 'story-trips-v1.jpg', 'Snowy old stone houses in Quebec City'),
+     'Make your 2027 list', site('/blog/new-years-resolutions-for-travelers'), 'story-trips-v2.jpg', 'Hiker with a backpack looking over a mountain lake at sunrise'),
     (f'Some places are {pk("worth every baht")}', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
      'Thailand has approved a 450-baht tourist entry fee, about US$13&ndash;15, with insurance included. It isn&rsquo;t in effect yet, and air arrivals come first. Here&rsquo;s who pays, who&rsquo;s exempt and how to plan your 2027 trip.',
-     'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v2.jpg', 'Riverside temple in Bangkok at sunset'),
-    # Photos of stories 1 and 4 = the blogs' own cover photos (Figma repeats fireworks and Thailand there)
+     'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v3.jpg', 'Travellers in a Bangkok airport and a hand holding baht notes and a passport'),
+    # All four photos = the blogs' own cover photos (Mishail, 31 Dec), not the photos in Figma
     (f'The smartest time to travel is {pk("right now")}', f'Why {NB % "off-season"} travel is worth&nbsp;it',
      f'Cheaper flights, shorter queues and locals with time to chat. January is {NB % "off-season"} almost everywhere, so start 2027 in Prague, Budapest or the Alps without the crowds. Here&rsquo;s why {NB % "off-season"} wins.',
      'Travel smarter', site('/blog/traveling-during-off-season-benefits-and-why-is-it-worth-it'), 'story-offseason-v1.jpg', 'Traveller walking down a quiet stone street by the sea'),
@@ -39,7 +40,7 @@ ALT = {
     'hero': 'Edition No. 02. The TRVLER.co Magazine. New year. New stamps. New stories. Happy New Year 2027.',
     'welcome': 'Happy New Year from all of us. Your 2027 starts here. A fresh calendar, empty passport pages and 365 days to fill. Let&rsquo;s go.',
     'reels': '60 seconds of wanderlust. New year, same short attention span? Our reels pack a whole trip into a minute: fireworks, quick fixes and views that send you straight to flight prices. Watch our reels',
-    'video': 'Play: Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes',
+    'video': 'Play: I Found the World&rsquo;s Most Overlooked Wonders',
     'subscribe': 'Make us your first subscribe of 2027. Cinematic journeys and real travel fixes, every week. Subscribe and see the world from your living room all year long. Subscribe on YouTube',
     'discover': 'Discover more stories from around the world. 365 days, endless places. Your first trip of 2027 is waiting on TRVLER.co. Explore TRVLER.CO'}
 
@@ -61,9 +62,9 @@ def card_d(s, n):
     # Two columns that stack by themselves when the MESSAGE is narrower than 560px (Gmail split view), no media query needed
     side = lambda x: f'<td width="2%" valign="top" style="width:2%;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{(1, 2, 3, 2)[n]}-{"v2" if n == 0 else V}.png" width="17" alt="" style="display:block;width:100%;max-width:17px;height:auto;border:0;"></td>'
     col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((480px - 100%) * 560);padding:{pad};">{inner}</div>'
-    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(34, "6px 0", pic(re.sub(r"story-(\w+)-v\d", r"d-photo-\1-v3", s[5]), 540, s[6], s[4], "border-radius:18px;"))}{col(65, "6px 0 6px 3.1%", pic(f"d-story{n + 1}-{"v8" if n == 1 else DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
+    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(34, "6px 0", pic(re.sub(r"story-(\w+)-v\d", r"d-photo-\1-" + DP.get(n, "v3"), s[5]), 540, s[6], s[4], "border-radius:18px;"))}{col(65, "6px 0 6px 3.1%", pic(f"d-story{n + 1}-{"v8" if n == 1 else DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
-    return f'{pic(f"m-head{n + 1}-{MV.get(n + 1, MH)}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MV.get(n + 1, MS)}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
+    return f'{pic(f"m-head{n + 1}-{MV.get(n + 1, MH)}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
 MH = 'v2'  # phone headings, see-through for dark mode
 def video(k, w, pad, big):
@@ -76,15 +77,15 @@ def video(k, w, pad, big):
         <div style="border:1px solid #D3E4FE;border-radius:20px;">
           {art(k, "video", w, VIDEO, "border-radius:19px 19px 0 0;")}
           <div style="padding:16px 10px 18px;">
-            <p style="margin:0 0 6px;{F}font-size:{t}px;line-height:{t + 7}px;font-weight:bold;color:{NAVY};"><a href="{VIDEO}" target="_blank" style="color:{NAVY};text-decoration:none;">Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes</a></p>
-            {T0}<tr><td valign="top" style="padding:0;{F}font-size:{c}px;line-height:{c + 8}px;color:{GREY};text-align:left;">Your first trip of 2027 starts here. No boarding pass needed.</td>
+            <p style="margin:0 0 6px;{F}font-size:{t}px;line-height:{t + 7}px;font-weight:bold;color:{NAVY};"><a href="{VIDEO}" target="_blank" style="color:{NAVY};text-decoration:none;">I Found the World&rsquo;s Most Overlooked Wonders</a></p>
+            {T0}<tr><td valign="top" style="padding:0;{F}font-size:{c}px;line-height:{c + 8}px;color:{GREY};text-align:left;">Skip the crowds and start 2027 with the wonders most travellers miss.</td>
             {go}</tr></table>
           </div>
         </div>
       </div>'''
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co Magazine &rarr;</a></p>'
 
-ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-v1.jpg", 524, "Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes. Your first trip of 2027 starts here. No boarding pass needed. Watch", VIDEO, "border-radius:20px;")}</div>'
+ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-v2.jpg", 524, "I Found the World&rsquo;s Most Overlooked Wonders. Skip the crowds and start 2027 with the wonders most travellers miss. Watch", VIDEO, "border-radius:20px;")}</div>'
 phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
     art('m', 'reels', 540, YT + '/shorts'), gap(16), ytcard, gap(18),
     art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), gap(22), pic(f'm-friend-{V}.png', 540, 'Got This From A Friend? Lucky Them, And Now Lucky You. Subscribe To The TRVLER.co Magazine', site('/magazine'))])
