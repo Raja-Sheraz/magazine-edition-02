@@ -4,7 +4,7 @@
 import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
-VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v3', 'd-video': 'v2'}
+VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v4', 'd-video': 'v3'}
 DP = {1: 'v4', 2: 'v4'}  # desktop photos of stories 2 and 3
 DS, DY = 'v6', 'v2'  # desktop stories, desktop YouTube heading
 MV = {1: 'v3', 4: 'v3'}  # phone: stories changed 31 Dec
@@ -85,7 +85,7 @@ def video(k, w, pad, big):
       </div>'''
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co Magazine &rarr;</a></p>'
 
-ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-v2.jpg", 524, "I Found the World&rsquo;s Most Overlooked Wonders. Skip the crowds and start 2027 with the wonders most travellers miss. Watch", VIDEO, "border-radius:20px;")}</div>'
+ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-v3.jpg", 524, "I Found the World&rsquo;s Most Overlooked Wonders. Skip the crowds and start 2027 with the wonders most travellers miss. Watch", VIDEO, "border-radius:20px;")}</div>'
 phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
     art('m', 'reels', 540, YT + '/shorts'), gap(16), ytcard, gap(18),
     art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), gap(22), pic(f'm-friend-{V}.png', 540, 'Got This From A Friend? Lucky Them, And Now Lucky You. Subscribe To The TRVLER.co Magazine', site('/magazine'))])
