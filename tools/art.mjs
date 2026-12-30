@@ -5,7 +5,7 @@ import { createRequire } from 'module'; import path from 'path'; import fs from 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const puppeteer = createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core')
 const X = pathToFileURL(root + '/exports/').href, P = X + 'parts/', R = X + 'raw/'
-const VER = { hero: 'v2', welcome: 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2', 'm-story1': 'v2', 'm-story2': 'v2', 'm-story3': 'v2', 'm-story4': 'v2' } // same list in build.py
+const VER = { hero: 'v2', welcome: 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2', 'm-head1': 'v2', 'm-head2': 'v2', 'm-head3': 'v2', 'm-head4': 'v2', 'm-ythead': 'v2', 'm-story1': 'v2', 'm-story2': 'v2', 'm-story3': 'v2', 'm-story4': 'v2' } // same list in build.py
 const V = 'v1' // new letters for a changed picture: never reuse a file name after the send
 const img = (src, w, css) => `<img src="${src}" style="position:absolute;width:${w}px;${css}">`
 const pill = (t, bg, c, fs) => `<div style="display:inline-block;background:${bg};color:${c};font:800 ${fs}px/1 Manrope;letter-spacing:.3px;white-space:nowrap;padding:${fs * .5}px ${fs * .95}px;border-radius:99px">${t}</div>`
@@ -30,7 +30,9 @@ const S = JSON.parse(fs.readFileSync(root + '/exports/stories.json')).map(s => (
 const up = 'text-transform:uppercase;'
 // icons over a heading: star, plane, star (Edition 01 had snowflakes there)
 const icons = `<div style="height:26px;display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px">${[star(22, '#ffb81a', 'position:static', 0), `<svg viewBox="0 0 24 24" width="24" height="24" style="transform:rotate(45deg)"><path fill="#f53685" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>`, star(22, '#ffb81a', 'position:static', 0)].join('')}</div>`
-const headM = t => `<div style="background:#fff;padding:6px 14px 16px;text-align:center">${icons}${h(t, 33, 38, '#003d6f', up)}</div>`
+// see-through with a thin white edge on the letters: no white box in dark mode, looks the same on white
+const EDGE = 'text-shadow:' + Array.from({ length: 16 }, (_, i) => `${(1.6 * Math.cos(i * Math.PI / 8)).toFixed(2)}px ${(1.6 * Math.sin(i * Math.PI / 8)).toFixed(2)}px 0 #fff`).join(',') + ';'
+const headM = t => `<div style="${EDGE}padding:6px 14px 16px;text-align:center">${icons}${h(t, 33, 38, '#003d6f', up)}</div>`
 const bars = `<div style="flex:none;width:30px;background:repeating-linear-gradient(#fff 0 3px,transparent 3px 6px,#fff 6px 11px,transparent 11px 14px,#fff 14px 16px,transparent 16px 21px);opacity:.92"></div>`
 // phone story: photo on top, dark panel over its lower edge, tinted by the photo itself
 const storyM = (s, i) => { const ph = pathToFileURL(root + '/img/' + s.photo).href

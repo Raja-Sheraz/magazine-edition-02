@@ -61,18 +61,22 @@ def card_d(s, n):
     col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((560px - 100%) * 560);padding:{pad};">{inner}</div>'
     return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(41, "6px 0", pic(s[5], 540, s[6], s[4], "border-radius:18px;"))}{col(58, "6px 0 6px 3%", pic(f"d-story{n + 1}-{V}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
-    return f'{pic(f"m-head{n + 1}-{V}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
+    return f'{pic(f"m-head{n + 1}-{MH}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
+MH = 'v2'  # phone headings, see-through for dark mode
 def video(k, w, pad, big):
     t, c = (21, 17) if big else (19, 15)
+    go = f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr><td style="padding:0 7px 0 0;{F}font-size:14px;line-height:22px;font-weight:bold;"><a href="{VIDEO}" target="_blank" style="color:{PINK};text-decoration:none;">WATCH</a></td><td style="padding:0;"><a href="{VIDEO}" target="_blank" style="text-decoration:none;"><img src="img/watch-{V}.png" width="18" height="18" alt="" style="display:block;width:18px;height:18px;border:0;"></a></td></tr></table>'
+    # phone: WATCH gets its own row, side by side it is too wide for readers with large text
+    go = f'</tr><tr><td align="right" style="padding:8px 0 0;">{go}</td>' if big else f'<td width="96" align="right" valign="bottom" style="width:96px;padding:0;">{go}</td>'
     return f'''<div style="padding:0 {pad}px;text-align:left;">
-        {pic(f"{k}-ythead-{V}.png", w, "Watch on YouTube", VIDEO)}
+        {pic(f"{k}-ythead-{MH if k == 'm' else V}.png", w, "Watch on YouTube", VIDEO)}
         <div style="border:1px solid #D3E4FE;border-radius:20px;">
           {art(k, "video", w, VIDEO, "border-radius:19px 19px 0 0;")}
           <div style="padding:16px 10px 18px;">
             <p style="margin:0 0 6px;{F}font-size:{t}px;line-height:{t + 7}px;font-weight:bold;color:{NAVY};"><a href="{VIDEO}" target="_blank" style="color:{NAVY};text-decoration:none;">Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes</a></p>
             {T0}<tr><td valign="top" style="padding:0;{F}font-size:{c}px;line-height:{c + 8}px;color:{GREY};text-align:left;">Your first trip of 2027 starts here. No boarding pass needed.</td>
-            <td width="96" align="right" valign="bottom" style="width:96px;padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr><td style="padding:0 7px 0 0;{F}font-size:14px;line-height:22px;font-weight:bold;"><a href="{VIDEO}" target="_blank" style="color:{PINK};text-decoration:none;">WATCH</a></td><td style="padding:0;"><a href="{VIDEO}" target="_blank" style="text-decoration:none;"><img src="img/watch-{V}.png" width="18" height="18" alt="" style="display:block;width:18px;height:18px;border:0;"></a></td></tr></table></td></tr></table>
+            {go}</tr></table>
           </div>
         </div>
       </div>'''
