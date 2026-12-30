@@ -61,7 +61,7 @@ def card_d(s, n):
     # Two columns that stack by themselves when the MESSAGE is narrower than 560px (Gmail split view), no media query needed
     side = lambda x: f'<td width="2%" valign="top" style="width:2%;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{(1, 2, 3, 2)[n]}-{"v2" if n == 0 else V}.png" width="17" alt="" style="display:block;width:100%;max-width:17px;height:auto;border:0;"></td>'
     col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((480px - 100%) * 560);padding:{pad};">{inner}</div>'
-    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(34, "6px 0", pic(re.sub(r"story-(\w+)-v\d", r"d-photo-\1-v3", s[5]), 540, s[6], s[4], "border-radius:18px;"))}{col(65, "6px 0 6px 3.1%", pic(f"d-story{n + 1}-{DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
+    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(34, "6px 0", pic(re.sub(r"story-(\w+)-v\d", r"d-photo-\1-v3", s[5]), 540, s[6], s[4], "border-radius:18px;"))}{col(65, "6px 0 6px 3.1%", pic(f"d-story{n + 1}-{"v8" if n == 1 else DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
     return f'{pic(f"m-head{n + 1}-{MV.get(n + 1, MH)}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MV.get(n + 1, MS)}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
