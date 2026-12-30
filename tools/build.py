@@ -13,7 +13,7 @@ VIDEO = YT + '/videos'  # the 2027 video is not on the channel yet
 NAVY, PINK, GREY = '#003D6F', '#F53685', '#38485D'
 F = "font-family:'Plus Jakarta Sans',Manrope,Arial,Helvetica,sans-serif;"
 pk = lambda t: f'<span style="color:{PINK};">{t}</span>'
-NB = '<span style="white-space:nowrap;">%s</span>'  # keeps a word with a hyphen on one line
+NB = '<span style="">%s</span>'  # keeps a word with a hyphen on one line
 PREVIEW = 'TODO-PREVIEW-TEXT'
 
 STORIES = [  # small line, headline, text, link words, address, photo, photo description
@@ -69,14 +69,14 @@ def video(k, w, pad, big):
         {pic(f"{k}-ythead-{V}.png", w, "Watch on YouTube", VIDEO)}
         <div style="border:1px solid #D3E4FE;border-radius:20px;">
           {art(k, "video", w, VIDEO, "border-radius:19px 19px 0 0;")}
-          <div style="padding:16px 18px 18px;">
+          <div style="padding:16px 10px 18px;">
             <p style="margin:0 0 6px;{F}font-size:{t}px;line-height:{t + 7}px;font-weight:bold;color:{NAVY};"><a href="{VIDEO}" target="_blank" style="color:{NAVY};text-decoration:none;">Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes</a></p>
             {T0}<tr><td valign="top" style="padding:0;{F}font-size:{c}px;line-height:{c + 8}px;color:{GREY};text-align:left;">Your first trip of 2027 starts here. No boarding pass needed.</td>
             <td width="96" align="right" valign="bottom" style="width:96px;padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr><td style="padding:0 7px 0 0;{F}font-size:14px;line-height:22px;font-weight:bold;"><a href="{VIDEO}" target="_blank" style="color:{PINK};text-decoration:none;">WATCH</a></td><td style="padding:0;"><a href="{VIDEO}" target="_blank" style="text-decoration:none;"><img src="img/watch-{V}.png" width="18" height="18" alt="" style="display:block;width:18px;height:18px;border:0;"></a></td></tr></table></td></tr></table>
           </div>
         </div>
       </div>'''
-def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co&nbsp;Magazine&nbsp;&rarr;</a></p>'
+def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co Magazine &rarr;</a></p>'
 
 STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
 phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
@@ -87,7 +87,7 @@ desk = '\n'.join([art('d', 'hero', 900, site(), 'border-radius:18px 18px 0 0;'),
     art('d', 'subscribe', 900, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 900, site('/blog')), friend(17)])
 
 icons = ''.join(f'<td style="padding:0 7px;"><a href="{u}" target="_blank" style="text-decoration:none;"><img src="img/social-{n}.png" width="40" height="40" alt="{a}" style="display:block;width:40px;height:40px;border:0;"></a></td>' for n, a, u in SOCIAL)
-legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;white-space:nowrap;">{t}</a>' for t, p in
+legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;">{t}</a>' for t, p in
          (('Privacy&nbsp;Policy', '/privacy-policy'), ('Terms&nbsp;of&nbsp;Use', '/terms-and-conditions'), ('Contact&nbsp;Us', '/contact'))]
 A = 'font-family:Arial,Helvetica,sans-serif;'
 HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
