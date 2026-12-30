@@ -2,6 +2,9 @@
 
 Email template for beehiiv. Preview: https://raja-sheraz.github.io/magazine-edition-02/
 
+- Subject: A New Year, A World of Adventures Ahead!
+- Preview text: Thank you for being part of our journey. Here's to discovering more of the world together in 2027!
+
 | File | What it is |
 |---|---|
 | `tools/build.py` | The source: words, links, photos. Writes `index.html`. |

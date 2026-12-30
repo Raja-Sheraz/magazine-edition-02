@@ -14,7 +14,7 @@ NAVY, PINK, GREY = '#003D6F', '#F53685', '#38485D'
 F = "font-family:'Plus Jakarta Sans',Manrope,Arial,Helvetica,sans-serif;"
 pk = lambda t: f'<span style="color:{PINK};">{t}</span>'
 NB = '<span style="">%s</span>'  # keeps a word with a hyphen on one line
-PREVIEW = 'TODO-PREVIEW-TEXT'
+PREVIEW = "Thank you for being part of our journey. Here's to discovering more of the world together in 2027!"
 
 STORIES = [  # small line, headline, text, link words, address, photo, photo description
     (f'This edition&rsquo;s theme is {pk("fresh starts")}', f'10 places that ring in the {pk("new year in style")}',

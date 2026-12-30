@@ -21,8 +21,8 @@ assert "img/" not in out.replace(BASE, ""), "a local img/ path is left"
 assert "issue-02" not in out, "old campaign name found (issue-02 = Christmas edition)"
 assert "/magazine-2/" not in out, "a link to the Christmas repo is left"
 todo = re.findall(r"TODO-[A-Z-]+", out)
-# placeholders never reach an inbox: beehiiv has its own preview text field
-out = re.sub(r'\s*<div style="display:none[^>]*>TODO-PREVIEW-TEXT</div>|<!-- TODO-[A-Z-]+ -->', "", out)
+# neither placeholders nor the hidden preview text go into the snippet: beehiiv has its own preview text field
+out = re.sub(r'\s*<div style="display:none[^>]*>[^<]*</div>|<!-- TODO-[A-Z-]+ -->', "", out)
 size = len(out.encode())
 assert size < LIMIT, f"{size} bytes: Gmail will cut this email"
 (here / "beehiiv-snippet.html").write_text(out)
