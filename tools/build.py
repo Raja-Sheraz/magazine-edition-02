@@ -95,7 +95,11 @@ icons = ''.join(f'<td style="padding:0 7px;"><a href="{u}" target="_blank" style
 legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;">{t}</a>' for t, p in
          (('Privacy&nbsp;Policy', '/privacy-policy'), ('Terms&nbsp;of&nbsp;Use', '/terms-and-conditions'), ('Contact&nbsp;Us', '/contact'))]
 A = 'font-family:Arial,Helvetica,sans-serif;'
-LEGAL = 'You&rsquo;re getting this because you signed up for The TRVLER.co Magazine. Travel plans change, so always double-check with official sources before you go.'
+# Disclaimer: word for word the welcome email's (Sir, 31 Dec). Phone = picture from tools/legal.mjs
+ABOUT = 'The {} Magazine is a newly launched, independent Canadian travel-media publication aspiring to inspire travellers to discover extraordinary destinations, experience different cultures and see more of the world through original stories, videos and travel ideas.'
+WHY = 'You&rsquo;re receiving this email because you subscribed to The Trvler.co Magazine or requested updates from {}. Travel information may change, so please confirm important details with the relevant official provider before making plans.'
+LEGAL = (ABOUT + ' ' + WHY).replace('{}', 'Trvler.co')
+HOMELINK = f'<a href="{site("")}" target="_blank" style="color:#6B7280;text-decoration:underline;">Trvler.co</a>'
 legal_m = ''.join(f'<a href="{site(p)}" target="_blank" style="display:inline-block;padding:0 6px;text-decoration:none;"><img src="img/m-link-{k}-{V}.png" width="{w}" alt="{t}" style="display:block;width:{w}px;height:auto;border:0;{ALT_CSS}"></a>' for k, w, t, p in
                   (('privacy', 96, 'Privacy Policy', '/privacy-policy'), ('terms', 90, 'Terms of Use', '/terms-and-conditions'), ('contact', 76, 'Contact Us', '/contact')))
 HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
@@ -139,8 +143,8 @@ html = f'''<!doctype html>
     </td></tr>
     <tr><td align="center" style="padding:30px 8px;">
       <div style="max-width:620px;margin:0 auto;">
-        <div class="mob"><img src="img/m-legal-{V}.png" width="400" alt="{LEGAL}" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto 8px;{ALT_CSS}"><div style="font-size:0;line-height:0;text-align:center;">{legal_m}</div></div>
-        <div class="dsk" style="{HIDE}"><p style="margin:0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">{LEGAL}</p><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{"&nbsp;&nbsp;&bull;&nbsp; ".join(legal)}</p></div>
+        <div class="mob"><img src="img/m-legal-v2.png" width="400" alt="{LEGAL}" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto 8px;{ALT_CSS}"><div style="font-size:0;line-height:0;text-align:center;">{legal_m}</div></div>
+        <div class="dsk" style="{HIDE}"><p style="margin:0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">{ABOUT.replace("{}", HOMELINK)}</p><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">{WHY.replace("{}", HOMELINK)}</p><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{"&nbsp;&nbsp;&bull;&nbsp; ".join(legal)}</p></div>
       </div>
     </td></tr>
   </table>
