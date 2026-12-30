@@ -5,7 +5,7 @@ import { createRequire } from 'module'; import path from 'path'; import fs from 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const puppeteer = createRequire(process.env.QA || '/Users/rsk/RSK/Iplex project/.qa-tools/x.js')('puppeteer-core')
 const X = pathToFileURL(root + '/exports/').href, P = X + 'parts/', R = X + 'raw/'
-const VER = { hero: 'v2', welcome: 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2', 'm-head1': 'v2', 'm-head2': 'v2', 'm-head3': 'v2', 'm-head4': 'v2', 'm-ythead': 'v2', 'm-story1': 'v2', 'm-story2': 'v2', 'm-story3': 'v2', 'm-story4': 'v2' } // same list in build.py
+const VER = { 'd-story1': 'v2', 'd-story4': 'v2', hero: 'v2', welcome: 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2', 'm-head1': 'v3', 'm-head2': 'v2', 'm-head3': 'v2', 'm-head4': 'v3', 'm-ythead': 'v2', 'm-story1': 'v3', 'm-story2': 'v2', 'm-story3': 'v2', 'm-story4': 'v3' } // same list in build.py
 const V = 'v1' // new letters for a changed picture: never reuse a file name after the send
 const img = (src, w, css) => `<img src="${src}" style="position:absolute;width:${w}px;${css}">`
 const pill = (t, bg, c, fs) => `<div style="display:inline-block;background:${bg};color:${c};font:800 ${fs}px/1 Manrope;letter-spacing:.3px;white-space:nowrap;padding:${fs * .5}px ${fs * .95}px;border-radius:99px">${t}</div>`
@@ -26,7 +26,7 @@ const dots = l => l.map(([x, y, s = 4, o = 1]) => `<i style="position:absolute;l
 const link = (t, fs) => `<div style="display:inline-block;font:700 ${fs}px/1.25 'Barlow Condensed';letter-spacing:.8px;color:#ff2e93;border-bottom:2px solid #ff2e93">${t} &rarr;</div>`
 const sky = `background:#000 url(${R}raw1.jpeg) center/cover`, shade = '<div style="position:absolute;inset:0;background:rgba(0,0,0,.66)"></div>'
 const garland = (w, css) => img(P + 'garland.svg', w, css)
-const S = JSON.parse(fs.readFileSync(root + '/exports/stories.json')).map(s => ({ ...s, small: s.small.replaceAll('&rsquo;', "'"), head: s.head.replaceAll('&rsquo;', "'") })) // written by build.py; the font has no curly apostrophe
+const S = JSON.parse(fs.readFileSync(root + '/exports/stories.json')).map(s => ({ ...s, small: s.small.replaceAll('&rsquo;', "'"), head: s.head.replaceAll('&rsquo;', "'"), text: s.text.replaceAll('style=""', 'style="white-space:nowrap"') })) // written by build.py; the font has no curly apostrophe
 const up = 'text-transform:uppercase;'
 // icons over a heading: star, plane, star (Edition 01 had snowflakes there)
 const icons = `<div style="height:26px;display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px">${[star(22, '#ffb81a', 'position:static', 0), `<svg viewBox="0 0 24 24" width="24" height="24" style="transform:rotate(45deg)"><path fill="#f53685" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>`, star(22, '#ffb81a', 'position:static', 0)].join('')}</div>`

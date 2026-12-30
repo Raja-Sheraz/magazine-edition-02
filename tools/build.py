@@ -5,6 +5,7 @@ import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
 VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2'}
+SV = {1: ('v2', 'v3'), 4: ('v2', 'v3')}  # stories changed 31 Dec: desktop, phone version
 MS = 'v2'  # phone story cards  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
@@ -17,19 +18,19 @@ NB = '<span style="">%s</span>'  # keeps a word with a hyphen on one line
 PREVIEW = "Thank you for being part of our journey. Here's to discovering more of the world together in 2027!"
 
 STORIES = [  # small line, headline, text, link words, address, photo, photo description
-    (f'This edition&rsquo;s theme is {pk("fresh starts")}', f'10 places that ring in the {pk("new year in style")}',
-     'Fireworks off Sydney Harbour Bridge, 12 grapes at midnight in Madrid, the Burj Khalifa ablaze in Dubai and a beach party in white in Rio. Here are 10 cities that welcome 2027 in spectacular style.',
-     'Find your countdown', site('/blog/best-places-to-celebrate-new-years-eve'), 'story-newyear-v1.jpg', 'Fireworks over Sydney Harbour Bridge'),
+    (f'This edition&rsquo;s theme is {pk("fresh starts")}', f'10 underrated European {pk("gems for&nbsp;2027")}',
+     f'Skip the queues in Paris and Rome. From painted churches in Romania and cider in Asturias to {NB % "whale-watching"} in the Azores and Roman ruins in Plovdiv, here are 10 places to discover first this year.',
+     'Discover the hidden gems', site('/blog/underrated-european-destinations'), 'story-europe-v1.jpg', 'Green crater lakes and a small village in the Azores'),
     (f'New year, {pk("new itinerary")}', f'7 trips to {pk("take first in&nbsp;2027")}',
      f'Quebec&rsquo;s Winter Carnival, jacaranda season in Mexico City, a {NB % "cross-Canada"} train and a total solar eclipse in Spain. Here are 7 trips to book first, plus how to actually keep your travel resolutions.',
      'Make your 2027 list', site('/blog/new-years-resolutions-for-travelers'), 'story-trips-v1.jpg', 'Snowy old stone houses in Quebec City'),
     (f'Some places are {pk("worth every baht")}', f'Thailand&rsquo;s {pk(NB % "450-baht")} entry fee, explained',
      'Thailand has approved a 450-baht tourist entry fee, about US$13&ndash;15, with insurance included. It isn&rsquo;t in effect yet, and air arrivals come first. Here&rsquo;s who pays, who&rsquo;s exempt and how to plan your 2027 trip.',
      'Budget for Thailand', site('/blog/thailand-tourist-entry-fee-2027'), 'story-thailand-v2.jpg', 'Riverside temple in Bangkok at sunset'),
-    # Same blog as "7 trips": it holds the resolutions part. Figma repeats Thailand's photo here, so this is that blog's own cover photo.
-    (f'Resolutions {pk("worth keeping")}', f'Your {pk("2027 travel")} resolutions',
-     'Forget the gym. This year, say yes to the window seat, order the dish you can&rsquo;t pronounce and finally book the trip you keep screenshotting. We&rsquo;ll handle the inspiration.',
-     'Read before you fly', site('/blog/new-years-resolutions-for-travelers'), 'story-resolutions-v1.jpg', 'Traveller with a backpack looking over a lake at sunrise'),
+    # Photos of stories 1 and 4 = the blogs' own cover photos (Figma repeats fireworks and Thailand there)
+    (f'The smartest time to travel is {pk("right now")}', f'Why {NB % "off-season"} travel is worth&nbsp;it',
+     f'Cheaper flights, shorter queues and locals with time to chat. January is {NB % "off-season"} almost everywhere, so start 2027 in Prague, Budapest or the Alps without the crowds. Here&rsquo;s why {NB % "off-season"} wins.',
+     'Travel smarter', site('/blog/traveling-during-off-season-benefits-and-why-is-it-worth-it'), 'story-offseason-v1.jpg', 'Traveller walking down a quiet stone street by the sea'),
 ]
 SOCIAL = [('facebook', 'Facebook', 'https://www.facebook.com/trvler.co'), ('instagram', 'Instagram', 'https://www.instagram.com/trvler.co/'),
           ('tiktok', 'TikTok', 'https://www.tiktok.com/@trvler.co'), ('youtube', 'YouTube', YT), ('pinterest', 'Pinterest', 'https://ca.pinterest.com/trvlerco/')]
@@ -59,9 +60,9 @@ def card_d(s, n):
     # Two columns that stack by themselves when the MESSAGE is narrower than 560px (Gmail split view), no media query needed
     side = lambda x: f'<td width="2%" valign="top" style="width:2%;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{n % 2 + 1}-{V}.png" width="17" alt="" style="display:block;width:100%;max-width:17px;height:auto;border:0;"></td>'
     col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((560px - 100%) * 560);padding:{pad};">{inner}</div>'
-    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(41, "6px 0", pic(s[5], 540, s[6], s[4], "border-radius:18px;"))}{col(58, "6px 0 6px 3%", pic(f"d-story{n + 1}-{V}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
+    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(41, "6px 0", pic(s[5], 540, s[6], s[4], "border-radius:18px;"))}{col(58, "6px 0 6px 3%", pic(f"d-story{n + 1}-{SV.get(n + 1, (V, MS))[0]}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
-    return f'{pic(f"m-head{n + 1}-{MH}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
+    return f'{pic(f"m-head{n + 1}-{SV.get(n + 1, (V, MH))[1]}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{SV.get(n + 1, (V, MS))[1]}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
 MH = 'v2'  # phone headings, see-through for dark mode
 def video(k, w, pad, big):
