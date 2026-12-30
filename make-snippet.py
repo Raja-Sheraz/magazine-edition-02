@@ -1,6 +1,6 @@
 # Builds the two beehiiv files from index.html. Run: python3 -I make-snippet.py
 #   beehiiv-snippet.html     -> paste in the HTML snippet block
-#   beehiiv-header-css.html  -> paste in Email header > Custom code (beehiiv drops <style> from snippets)
+#   beehiiv-header-css.html  -> paste in Email header > Custom code (plain CSS, no <style> tag; beehiiv drops <style> from snippets)
 import re, pathlib
 BASE = "https://raja-sheraz.github.io/magazine-edition-02/img/"
 LIMIT = 102 * 1024  # Gmail cuts longer emails
@@ -11,6 +11,9 @@ body = re.search(r"<body[^>]*>(.*)</body>", s, re.S).group(1).strip("\n")
 names = set(re.findall(r"img/([\w.-]+)", body))
 missing = sorted(n for n in names if not (here / "img" / n).exists())
 assert not missing, f"images missing in img/: {missing}"
+# Some Gmail phone apps drop all CSS and beehiiv's box then stays wider than the phone:
+# this inline limit keeps our part inside the screen without any CSS (8px = beehiiv's own side padding)
+body = '<div style="max-width:calc(100vw - 8px);">\n' + body + "\n</div>"
 out = (style + "\n" + body + "\n").replace('"img/', '"' + BASE)
 assert "img/" not in out.replace(BASE, ""), "a local img/ path is left"
 assert "issue-02" not in out, "old campaign name found (issue-02 = Christmas edition)"
@@ -21,6 +24,8 @@ out = re.sub(r'\s*<div style="display:none[^>]*>TODO-PREVIEW-TEXT</div>|<!-- TOD
 size = len(out.encode())
 assert size < LIMIT, f"{size} bytes: Gmail will cut this email"
 (here / "beehiiv-snippet.html").write_text(out)
-(here / "beehiiv-header-css.html").write_text(style + "\n")
+# .aa and .w100pc are beehiiv's own boxes: fixed at 670px above 667px screens, so narrow Gmail views were cut
+css = " ".join(re.sub(r"img\{[^}]*\}", "", re.sub(r"</?style>|/\*.*?\*/", "", style, flags=re.S)).split()) + " .aa,.w100pc{width:100%!important;max-width:670px!important}"
+(here / "beehiiv-header-css.html").write_text(css + "\n")
 print(f"written, {size} bytes, {len(names)} images")
 if todo: print("NOT READY TO SEND, still open:", ", ".join(todo))
