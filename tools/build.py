@@ -83,9 +83,10 @@ def video(k, w, pad, big):
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co Magazine &rarr;</a></p>'
 
 STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
+ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-{V}.jpg", 524, "Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes. Your first trip of 2027 starts here. No boarding pass needed. Watch", VIDEO, "border-radius:20px;")}</div>'
 phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
-    art('m', 'reels', 540, YT + '/shorts'), gap(16), video('m', 524, 8, True), gap(18),
-    art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), friend(18)])
+    art('m', 'reels', 540, YT + '/shorts'), gap(16), ytcard, gap(18),
+    art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), gap(22), pic(f'm-friend-{V}.png', 540, 'Got This From A Friend? Lucky Them, And Now Lucky You. Subscribe To The TRVLER.co Magazine', site('/magazine'))])
 desk = '\n'.join([art('d', 'hero', 900, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 900), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
     art('d', 'reels', 900, YT + '/shorts'), gap(24), video('d', 866, 17, False), gap(18),
     art('d', 'subscribe', 900, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 900, site('/blog')), friend(17)])
@@ -94,6 +95,9 @@ icons = ''.join(f'<td style="padding:0 7px;"><a href="{u}" target="_blank" style
 legal = [f'<a href="{site(p)}" target="_blank" style="color:{NAVY};text-decoration:underline;">{t}</a>' for t, p in
          (('Privacy&nbsp;Policy', '/privacy-policy'), ('Terms&nbsp;of&nbsp;Use', '/terms-and-conditions'), ('Contact&nbsp;Us', '/contact'))]
 A = 'font-family:Arial,Helvetica,sans-serif;'
+LEGAL = 'You&rsquo;re getting this because you signed up for The TRVLER.co Magazine. Travel plans change, so always double-check with official sources before you go.'
+legal_m = ''.join(f'<a href="{site(p)}" target="_blank" style="display:inline-block;padding:0 6px;text-decoration:none;"><img src="img/m-link-{k}-{V}.png" width="{w}" alt="{t}" style="display:block;width:{w}px;height:auto;border:0;{ALT_CSS}"></a>' for k, w, t, p in
+                  (('privacy', 96, 'Privacy Policy', '/privacy-policy'), ('terms', 90, 'Terms of Use', '/terms-and-conditions'), ('contact', 76, 'Contact Us', '/contact')))
 HIDE = 'display:none;max-height:0;overflow:hidden;mso-hide:all;'
 html = f'''<!doctype html>
 <html lang="en">
@@ -133,11 +137,10 @@ html = f'''<!doctype html>
     <tr><td align="center" style="padding:24px 0 0;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>{icons}</tr></table>
     </td></tr>
-    <tr><td align="center" style="padding:30px 15px;">
+    <tr><td align="center" style="padding:30px 8px;">
       <div style="max-width:620px;margin:0 auto;">
-        <p style="margin:0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">You&rsquo;re getting this because you signed up for The TRVLER.co Magazine. Travel plans change, so always double-check with official sources before you go.</p>
-        <div class="mob">{"".join(f'<p style="margin:8px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{l}</p>' for l in legal)}</div>
-        <div class="dsk" style="{HIDE}"><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{"&nbsp;&nbsp;&bull;&nbsp; ".join(legal)}</p></div>
+        <div class="mob"><img src="img/m-legal-{V}.png" width="400" alt="{LEGAL}" style="display:block;width:100%;max-width:400px;height:auto;border:0;margin:0 auto 8px;{ALT_CSS}"><div style="font-size:0;line-height:0;text-align:center;">{legal_m}</div></div>
+        <div class="dsk" style="{HIDE}"><p style="margin:0;{A}font-size:14px;line-height:22px;color:#6B7280;text-align:center;">{LEGAL}</p><p style="margin:12px 0 0;{A}font-size:14px;line-height:22px;text-align:center;">{"&nbsp;&nbsp;&bull;&nbsp; ".join(legal)}</p></div>
       </div>
     </td></tr>
   </table>

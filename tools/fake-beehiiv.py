@@ -22,4 +22,4 @@ if __name__=='__main__':
     import subprocess
 g=lambda r,f:subprocess.run(['git','-C',R,'show',r+':'+f],capture_output=True,text=True).stdout
 build('t6old',g('HEAD','beehiiv-snippet.html'),g('HEAD','beehiiv-header-css.html'))
-build('t7new',open(R+'beehiiv-snippet.html').read(),open(R+'beehiiv-header-css.html').read())
+build('t8',open(R+'beehiiv-snippet.html').read(),open(R+'beehiiv-header-css.html').read())
