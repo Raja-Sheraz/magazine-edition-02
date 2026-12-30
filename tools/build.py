@@ -5,7 +5,7 @@ import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 V = 'v1'
 VER = {'hero': 'v2', 'welcome': 'v2', 'm-welcome': 'v4', 'm-reels': 'v3', 'm-subscribe': 'v3', 'm-discover': 'v3', 'm-video': 'v2'}
-DS, DY = 'v3', 'v2'  # desktop stories, desktop YouTube heading
+DS, DY = 'v4', 'v2'  # desktop stories, desktop YouTube heading
 MS = 'v4'  # phone story cards  # changed pictures get a new letter (same list in art.mjs)
 U = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=edition-02'
 site = lambda p='': f'https://trvler.co{p}?{U}'
@@ -60,7 +60,7 @@ def card_d(s, n):
     # Two columns that stack by themselves when the MESSAGE is narrower than 560px (Gmail split view), no media query needed
     side = lambda x: f'<td width="2%" valign="top" style="width:2%;padding:0;font-size:0;line-height:0;"><img src="img/d-confetti-{x}{(1, 2, 3, 2)[n]}-{"v2" if n == 0 else V}.png" width="17" alt="" style="display:block;width:100%;max-width:17px;height:auto;border:0;"></td>'
     col = lambda w, pad, inner: f'<div style="display:inline-block;box-sizing:border-box;vertical-align:middle;min-width:{w}%;max-width:100%;width:calc((560px - 100%) * 560);padding:{pad};">{inner}</div>'
-    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(36, "6px 0", pic(s[5], 540, s[6], s[4], "border-radius:18px;"))}{col(63, "6px 0 6px 3%", pic(f"d-story{n + 1}-{DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
+    return f'{T0}<tr>{side("l")}<td align="center" style="padding:6px 0;font-size:0;line-height:0;">{col(38, "6px 0", pic(re.sub(r"story-(\w+)-v\d", r"d-photo-\1-v1", s[5]), 540, s[6], s[4], "border-radius:18px;"))}{col(61, "6px 0 6px 2.6%", pic(f"d-story{n + 1}-{DS}.png", 510, plain(s[0]) + ". " + say(s), s[4]))}</td>{side("r")}</tr></table>'
 def card_m(s, n):
     return f'{pic(f"m-head{n + 1}-{MH}.png", 540, plain(s[0]), s[4])}<div style="padding:0 8px 18px;">{pic(f"m-story{n + 1}-{MS}.jpg", 524, say(s), s[4], "border-radius:24px;")}</div>'
 
@@ -83,12 +83,11 @@ def video(k, w, pad, big):
       </div>'''
 def friend(fs): return f'<p style="margin:0;padding:26px 16px 0;{F}font-size:{fs}px;line-height:{fs + 9}px;font-weight:bold;color:{NAVY};text-align:center;">Got This From A Friend? Lucky Them, And Now Lucky You.<br>Subscribe To The <a href="{site("/magazine")}" target="_blank" style="color:{PINK};text-decoration:none;">TRVLER.co Magazine &rarr;</a></p>'
 
-STARS = f'<div style="padding:0 90px 0 0;"><img src="img/stars-{V}.png" width="72" alt="" align="right" style="display:block;width:72px;height:auto;border:0;margin:0 0 0 auto;"></div>'
 ytcard = f'<div style="padding:0 8px;">{pic(f"m-ythead-{MH}.png", 524, "Watch on YouTube", VIDEO)}{pic(f"m-ytcard-v2.jpg", 524, "Where to Travel in 2027: Top Visa-Free &amp; Coastal Escapes. Your first trip of 2027 starts here. No boarding pass needed. Watch", VIDEO, "border-radius:20px;")}</div>'
 phone = '\n'.join(['<div style="padding:0 8px;">' + art('m', 'hero', 524, site(), 'border-radius:24px;') + '</div>', gap(16), art('m', 'welcome', 540), gap(16), *[card_m(s, i) for i, s in enumerate(STORIES)],
     art('m', 'reels', 540, YT + '/shorts'), gap(16), ytcard, gap(18),
     art('m', 'subscribe', 540, YT + '?sub_confirmation=1'), gap(18), art('m', 'discover', 540, site('/blog')), gap(22), pic(f'm-friend-{V}.png', 540, 'Got This From A Friend? Lucky Them, And Now Lucky You. Subscribe To The TRVLER.co Magazine', site('/magazine'))])
-desk = '\n'.join([art('d', 'hero', 900, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 900), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], STARS, gap(14),
+desk = '\n'.join([art('d', 'hero', 900, site(), 'border-radius:18px 18px 0 0;'), gap(18), art('d', 'welcome', 900), gap(14), *[card_d(s, i) for i, s in enumerate(STORIES)], gap(14),
     art('d', 'reels', 900, YT + '/shorts'), gap(24), video('d', 866, 17, False), gap(18),
     art('d', 'subscribe', 900, YT + '?sub_confirmation=1'), gap(18), art('d', 'discover', 900, site('/blog')), friend(17)])
 
